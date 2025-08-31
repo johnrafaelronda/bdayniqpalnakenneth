@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown to Midnight</title>
+  <style>
+   body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      color: #00ffcc;
+      font-family: 'Courier New', monospace;
+      flex-direction: column;
+      background-image: url(kk.png);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        text-shadow: 0 0 10px #00ffcc;
+
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: rgb(13, 11, 11);
+    }
+     #timer {
+      font-size: 3em;
+      border: 2px solid #00ffcc;
+      padding: 20px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #00ffcc;
+      color: black
+        }
+    #celebration {
+      display: none;
+      font-size: 3em;
+      color: gold;
+      margin-top: 30px;
+      text-shadow: 0 0 10px red, 0 0 20px orange, 0 0 30px yellow;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      top: -10px;
+      animation: fall 4s linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="timer">00:00:00</div>
+    <h1>Countdown to Kenneth's </h1>
+    <h1>Birthday</h1>
+  <div id="celebration">🎉 Happy New Day! 🎉</div>
+
+  <script>
+    function updateCountdown() {
+      let now = new Date();
+      let midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+
+      let diff = midnight - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").textContent = "00:00:00";
+        celebrate();
+        clearInterval(countdownInterval);
+        return;
+      }
+
+      let hours = Math.floor(diff / (1000 * 60 * 60));
+      let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").textContent =
+        String(hours).padStart(2, '0') + ":" +
+        String(minutes).padStart(2, '0') + ":" +
+        String(seconds).padStart(2, '0');
+    }
+
+    function celebrate() {
+      document.getElementById("celebration").style.display = "block";
+
+      // Generate confetti
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          ["red", "yellow", "blue", "green", "purple", "orange"][Math.floor(Math.random() * 6)];
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000); // clean up
+      }
+    }
+
+    let countdownInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
